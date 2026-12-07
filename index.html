@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d4af37">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Luxe Routine">
+    <meta name="description" content="골드 & 실버 감성의 18가지 데일리 케어, 월경 주기 및 위시리스트 기록 루틴 앱">
+    <title>Luxe Routine - 골드 & 실버 데일리 루틴</title>
+    <link id="pwaManifestLink" rel="manifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Bright Champagne Gold, Luminous Silver & Soft Sage Green Accents */
+            --bg-page: #eef5f0;
+            --bg-app: #fafcfa;
+            --bg-soft-gold: #fffdf7;
+            --bg-soft-silver: #f6f8fb;
+            --bg-soft-green: #eaf5ee;
+            
+            --gold-bright: #ffd700;
+            --gold-main: #d4af37;
+            --gold-deep: #9e7b14;
+            --gold-grad: linear-gradient(135deg, #fff5cc 0%, #f3d066 50%, #d4af37 100%);
+            --gold-card-bg: linear-gradient(145deg, #ffffff 0%, #fdf8e7 100%);
+            
+            --silver-bright: #ffffff;
+            --silver-main: #b8c0cc;
+            --silver-deep: #5a6270;
+            --silver-grad: linear-gradient(135deg, #ffffff 0%, #e6eaf0 55%, #c5cdd8 100%);
+            --silver-card-bg: linear-gradient(145deg, #ffffff 0%, #f1f4f9 100%);
+
+            --green-soft: #d7ecdf;
+            --green-mid: #7fb896;
+            --green-deep: #2e6646;
+
+            --rose-soft: #fff0f5;
+            --rose-border: #f3b8ce;
+            --rose-deep: #b83b68;
+            
+            --text-dark: #1e2028;
+            --text-sub: #5c6270;
+            --border-gold: #e6c86e;
+            --border-silver: #d0d6e0;
+            --border-green: #b7dec6;
+            
+            --shadow-card: 0 4px 12px rgba(30, 45, 35, 0.05);
+            --shadow-hover: 0 8px 20px rgba(212, 175, 55, 0.22);
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 12% 12%, rgba(167, 224, 190, 0.42) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(255, 223, 107, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 82% 88%, rgba(154, 214, 180, 0.35) 0%, transparent 48%),
+                radial-gradient(circle at 18% 85%, rgba(203, 213, 225, 0.35) 0%, transparent 45%);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(244,251,246,0.95) 55%, rgba(255,255,255,0.96) 100%);
+            box-shadow: 0 0 40px rgba(46, 102, 70, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Compact & Luminous Header */
+        header {
+            padding: 15px 18px 13px;
+            background: linear-gradient(135deg, #fffdf5 0%, #f3faf5 50%, #f4f6fa 100%);
+            border-bottom: 1.5px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: baseline;
+            gap: 9px;
+        }
+
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, #b88a14 0%, #e0b841 45%, #5c7a69 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 0.77rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .date-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--gold-deep);
+            background: var(--gold-grad);
+            box-shadow: 0 2px 6px rgba(212, 175, 55, 0.2);
+        }
+
+        .total-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            background: var(--bg-soft-green);
+            border: 1px solid var(--border-green);
+        }
+
+        /* Date Navigator Bar */
+        .date-nav-bar {
+            background: linear-gradient(135deg, rgba(255, 253, 247, 0.95), rgba(238, 248, 241, 0.95));
+            border: 1.5px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .date-nav-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .nav-arrow-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-silver);
+            color: var(--text-dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .nav-arrow-btn:hover {
+            background: var(--gold-grad);
+            border-color: var(--border-gold);
+            color: var(--gold-deep);
+        }
+
+        .date-picker-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .calendar-toggle-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-gold);
+            color: var(--gold-deep);
+            padding: 6px 10px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-toggle-btn:hover {
+            background: var(--bg-soft-gold);
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.18);
+        }
+
+        .today-btn {
+            background: var(--gold-grad);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-deep);
+            padding: 6px 10px;
+            border-radius: 9px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .today-btn:hover {
+            filter: brightness(1.04);
+        }
+
+        .period-quick-btn {
+            background: var(--rose-soft);
+            border: 1px solid var(--rose-border);
+            color: var(--rose-deep);
+            padding: 6px 9px;
+            border-radius: 9px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .period-quick-btn.checked {
+            background: linear-gradient(135deg, #ffe0eb 0%, #ffc2d8 100%);
+            border-color: #e67e9f;
+            box-shadow: 0 2px 8px rgba(214, 77, 126, 0.2);
+        }
+
+        /* Period Detail Bar (Time & Flow Level Selector) */
+        .period-detail-bar {
+            display: none;
+            margin-top: 9px;
+            padding: 9px 11px;
+            background: var(--rose-soft);
+            border: 1px solid var(--rose-border);
+            border-radius: 10px;
+            flex-direction: column;
+            gap: 7px;
+            animation: fadeIn 0.2s ease forwards;
+        }
+
+        .period-detail-bar.visible {
+            display: flex;
+        }
+
+        .period-detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .period-label-tag {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--rose-deep);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .period-time-input {
+            background: #ffffff;
+            border: 1px solid var(--rose-border);
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--rose-deep);
+            outline: none;
+        }
+
+        .flow-btn-group {
+            display: flex;
+            gap: 5px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .flow-choice-btn {
+            background: #ffffff;
+            border: 1px solid var(--rose-border);
+            color: var(--rose-deep);
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+        }
+
+        .flow-choice-btn:hover {
+            background: #ffe8f0;
+        }
+
+        .flow-choice-btn.active {
+            background: linear-gradient(135deg, #ffd6e5 0%, #ffb3cf 100%);
+            border-color: #d95b86;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(184, 59, 104, 0.2);
+        }
+
+        .period-uncheck-btn {
+            background: #ffffff;
+            border: 1px solid #e0b4c4;
+            color: var(--text-sub);
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .period-uncheck-btn:hover {
+            color: #c0392b;
+            border-color: #f5b7b1;
+        }
+
+        /* Interactive Monthly Calendar Drawer */
+        .monthly-calendar-drawer {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(30, 32, 40, 0.06);
+            animation: fadeIn 0.2s ease forwards;
+        }
+
+        .monthly-calendar-drawer.open {
+            display: block;
+        }
+
+        .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .cal-month-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .cal-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cal-mini-btn {
+            background: var(--bg-soft-silver);
+            border: 1px solid var(--border-silver);
+            color: var(--text-dark);
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .cal-mini-btn:hover {
+            background: var(--gold-grad);
+            border-color: var(--border-gold);
+        }
+
+        .cal-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .cal-weekdays span:first-child {
+            color: #d9534f;
+        }
+
+        .cal-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .cal-cell {
+            min-height: 48px;
+            border-radius: 9px;
+            border: 1px solid var(--border-silver);
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .cal-cell.empty {
+            border: none;
+            background: transparent;
+            cursor: default;
+        }
+
+        .cal-cell:not(.empty):hover {
+            border-color: var(--border-gold);
+            background: var(--bg-soft-gold);
+        }
+
+        .cal-cell.is-period {
+            background: var(--rose-soft);
+            border-color: var(--rose-border);
+        }
+
+        .cal-cell.is-selected {
+            background: var(--gold-grad);
+            border: 1.5px solid var(--gold-main);
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+        }
+
+        .cal-cell .cal-num {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+
+        .cal-cell.is-selected .cal-num {
+            color: var(--gold-deep);
+        }
+
+        .cal-cell .cal-markers {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            min-height: 15px;
+            margin-top: 1px;
+        }
+
+        .cal-flower {
+            font-size: 0.78rem;
+            line-height: 1;
+        }
+
+        .cal-flow-emoji {
+            font-size: 0.68rem;
+            line-height: 1;
+        }
+
+        .cal-note-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--green-mid);
+        }
+
+        .cal-legend {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-silver);
+            font-size: 0.71rem;
+            color: var(--text-sub);
+            flex-wrap: wrap;
+        }
+
+        .cal-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* Quick Date Strip (7 days around selected date) */
+        .week-strip {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 9px;
+        }
+
+        .day-pill {
+            background: #ffffff;
+            border: 1px solid var(--border-silver);
+            border-radius: 9px;
+            padding: 5px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .day-pill:hover {
+            border-color: var(--border-gold);
+            background: var(--bg-soft-gold);
+        }
+
+        .day-pill.is-period {
+            background: var(--rose-soft);
+            border-color: var(--rose-border);
+        }
+
+        .day-pill.active {
+            background: var(--gold-grad);
+            border-color: var(--gold-main);
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+        }
+
+        .day-pill .dow {
+            font-size: 0.65rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .day-pill.active .dow {
+            color: var(--gold-deep);
+            font-weight: 700;
+        }
+
+        .day-pill .dom {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .day-pill.active .dom {
+            color: var(--gold-deep);
+        }
+
+        .day-pill .pill-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            height: 13px;
+        }
+
+        .day-pill .has-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--green-mid);
+        }
+
+        .day-pill.active .has-dot {
+            background: var(--gold-deep);
+        }
+
+        /* Main Views */
+        main {
+            flex: 1;
+            padding: 14px 18px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.22s ease forwards;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* At-a-Glance Category Grid */
+        .section-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .section-label {
+            font-size: 0.87rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-label span.dot-gold {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-main);
+            display: inline-block;
+        }
+
+        .section-label span.dot-silver {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--silver-main);
+            display: inline-block;
+            margin-left: -2px;
+        }
+
+        .section-label span.dot-green {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green-mid);
+            display: inline-block;
+            margin-left: -2px;
+        }
+
+        .legend-hint {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+        }
+
+        @media (min-width: 540px) {
+            .category-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+        }
+
+        .cat-btn {
+            position: relative;
+            background: var(--silver-card-bg);
+            border: 1.5px solid var(--border-silver);
+            border-radius: 12px;
+            padding: 12px 6px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            min-height: 82px;
+        }
+
+        .cat-btn:nth-child(odd) {
+            background: var(--gold-card-bg);
+            border-color: var(--border-gold);
+        }
+
+        .cat-btn.has-today-record {
+            box-shadow: 0 0 0 2px var(--green-mid), var(--shadow-card);
+        }
+
+        .cat-btn.is-period-active {
+            background: linear-gradient(145deg, #ffffff 0%, #fff0f5 100%);
+            border-color: var(--rose-border);
+            box-shadow: 0 0 0 2px #f29cb8, var(--shadow-card);
+        }
+
+        .cat-btn:hover, .cat-btn:active {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold-main);
+        }
+
+        .cat-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--silver-grad);
+            color: var(--silver-deep);
+            border: 1px solid var(--border-silver);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .cat-btn:nth-child(odd) .cat-icon {
+            background: var(--gold-grad);
+            color: var(--gold-deep);
+            border: 1px solid var(--border-gold);
+        }
+
+        .cat-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            word-break: keep-all;
+            line-height: 1.25;
+            letter-spacing: -0.3px;
+        }
+
+        .note-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.64rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gold-main);
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(158, 123, 20, 0.3);
+        }
+
+        .cat-btn:nth-child(even) .note-badge {
+            background: var(--silver-deep);
+        }
+
+        .today-check-pill {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 6px;
+            background: var(--green-soft);
+            color: var(--green-deep);
+            border: 1px solid var(--border-green);
+        }
+
+        .flower-pill {
+            position: absolute;
+            top: 4px;
+            left: 5px;
+            font-size: 0.74rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+        }
+
+        /* Selected Date's All Routine Notes Summary */
+        .daily-summary-box {
+            margin-top: 16px;
+            padding: 13px 14px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--border-green);
+            box-shadow: var(--shadow-card);
+        }
+
+        .daily-summary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .daily-summary-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: var(--bg-soft-gold);
+            border: 1px solid var(--border-gold);
+            cursor: pointer;
+            transition: var(--transition);
+            gap: 8px;
+        }
+
+        .daily-summary-item.period-summary-card {
+            background: var(--rose-soft);
+            border-color: var(--rose-border);
+        }
+
+        .daily-summary-item:nth-child(even):not(.period-summary-card) {
+            background: var(--bg-soft-silver);
+            border-color: var(--border-silver);
+        }
+
+        .daily-summary-item:hover {
+            transform: translateX(2px);
+            border-color: var(--gold-main);
+        }
+
+        .summary-left {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .summary-top-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .summary-cat-tag {
+            font-size: 0.71rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: var(--gold-grad);
+            color: var(--gold-deep);
+            white-space: nowrap;
+        }
+
+        .summary-cat-tag.rose {
+            background: linear-gradient(135deg, #ffe0eb 0%, #ffc2d8 100%);
+            color: var(--rose-deep);
+        }
+
+        .summary-note-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .summary-note-body {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .empty-daily-hint {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            padding: 12px 6px;
+        }
+
+        /* Detail / Note View */
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 11px;
+            border-bottom: 1.5px solid var(--border-gold);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--silver-grad);
+            border: 1px solid var(--border-silver);
+            color: var(--text-dark);
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--gold-grad);
+            border-color: var(--border-gold);
+            color: var(--gold-deep);
+        }
+
+        .detail-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Period Check Card inside Menstruation Detail View */
+        .period-check-card {
+            display: none;
+            flex-direction: column;
+            background: var(--rose-soft);
+            border: 1.5px solid var(--rose-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            gap: 10px;
+        }
+
+        .period-check-card.visible {
+            display: flex;
+        }
+
+        .period-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .period-check-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .period-check-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--rose-deep);
+        }
+
+        .period-check-desc {
+            font-size: 0.74rem;
+            color: var(--text-sub);
+        }
+
+        .period-toggle-btn {
+            background: #ffffff;
+            border: 1.5px solid var(--rose-border);
+            color: var(--rose-deep);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .period-toggle-btn.active {
+            background: linear-gradient(135deg, #ffe0eb 0%, #ffc2d8 100%);
+            border-color: #e67e9f;
+            box-shadow: 0 3px 10px rgba(214, 77, 126, 0.22);
+        }
+
+        .period-card-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--rose-border);
+            flex-wrap: wrap;
+        }
+
+        /* Filter Tabs inside Category Detail */
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .filter-tab {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #ffffff;
+            border: 1px solid var(--border-silver);
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .filter-tab.active {
+            background: var(--gold-grad);
+            border-color: var(--border-gold);
+            color: var(--gold-deep);
+            font-weight: 700;
+        }
+
+        /* Bright Input Card */
+        .editor-card {
+            background: var(--gold-card-bg);
+            border: 1.5px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .editor-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .input-date, .input-title {
+            background: #ffffff;
+            border: 1px solid var(--border-silver);
+            border-radius: 9px;
+            padding: 9px 11px;
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-date {
+            width: 140px;
+            font-weight: 600;
+        }
+
+        .input-title {
+            flex: 1;
+        }
+
+        .input-date:focus, .input-title:focus, .input-content:focus {
+            border-color: var(--gold-main);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        .input-content {
+            width: 100%;
+            min-height: 95px;
+            background: #ffffff;
+            border: 1px solid var(--border-silver);
+            border-radius: 9px;
+            padding: 11px;
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .editor-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .btn-cancel {
+            background: #ffffff;
+            border: 1px solid var(--border-silver);
+            color: var(--text-sub);
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-cancel:hover {
+            background: var(--bg-soft-silver);
+        }
+
+        .btn-save {
+            background: var(--gold-grad);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-deep);
+            padding: 9px 20px;
+            border-radius: 9px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-save:hover {
+            filter: brightness(1.03);
+            transform: translateY(-1px);
+        }
+
+        /* Notes List */
+        .notes-section-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .note-item {
+            background: #ffffff;
+            border: 1px solid var(--border-silver);
+            border-left: 4px solid var(--gold-main);
+            border-radius: 11px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .note-item:nth-child(even) {
+            border-left-color: var(--green-mid);
+        }
+
+        .note-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .note-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .note-item-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .note-item-date {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            background: var(--bg-soft-green);
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+
+        .note-item-btns {
+            display: flex;
+            gap: 5px;
+        }
+
+        .icon-action-btn {
+            background: var(--bg-soft-silver);
+            border: 1px solid var(--border-silver);
+            color: var(--text-sub);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-action-btn:hover {
+            background: var(--gold-grad);
+            border-color: var(--border-gold);
+            color: var(--gold-deep);
+        }
+
+        .icon-action-btn.delete:hover {
+            background: #fff0f0;
+            border-color: #f5b7b1;
+            color: #c0392b;
+        }
+
+        .note-item-body {
+            font-size: 0.88rem;
+            color: #333740;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 26px 14px;
+            color: var(--text-sub);
+            font-size: 0.84rem;
+            border: 1.5px dashed var(--border-green);
+            border-radius: 12px;
+            background: rgba(234, 245, 238, 0.45);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--gold-grad);
+            border: 1.5px solid var(--gold-main);
+            color: var(--gold-deep);
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(158, 123, 20, 0.28);
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 100;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Confirm Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 32, 40, 0.45);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border: 1.5px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 20px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-text {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .modal-btn.cancel {
+            background: var(--bg-soft-silver);
+            color: var(--text-sub);
+            border: 1px solid var(--border-silver);
+        }
+
+        .modal-btn.confirm {
+            background: var(--gold-grad);
+            color: var(--gold-deep);
+            border: 1px solid var(--border-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-left">
+                <h1 class="brand-title">DAILY ROUTINE</h1>
+                <span class="header-subtitle">나의 일상 케어 & 메모</span>
+            </div>
+            <div class="header-right">
+                <span class="date-badge" id="todayDateDisplay"></span>
+                <span class="total-badge" id="totalNotesCount">전체 0개</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Home View: Date Navigator + Monthly Calendar + Compact 18 Category Grid + Selected Date Summary -->
+            <section id="homeView" class="view active">
+                <!-- Date Selector & Monthly Calendar Drawer & 7-Day Strip -->
+                <div class="date-nav-bar">
+                    <div class="date-nav-top">
+                        <button type="button" class="nav-arrow-btn" id="prevDayBtn" aria-label="이전 날짜">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <div class="date-picker-wrap">
+                            <button type="button" class="calendar-toggle-btn" id="calendarToggleBtn" aria-label="월간 달력 열기">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <span id="selectedDateDisplay"></span>
+                                <span id="selectedDateFlower"></span>
+                            </button>
+                            <button type="button" class="period-quick-btn" id="periodQuickBtn">🌸 월경 체크</button>
+                            <button type="button" class="today-btn" id="goTodayBtn">오늘</button>
+                        </div>
+                        <button type="button" class="nav-arrow-btn" id="nextDayBtn" aria-label="다음 날짜">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+
+                    <!-- Period Time & Flow Level Controls (Shown when period is checked on selected date) -->
+                    <div class="period-detail-bar" id="periodDetailBar">
+                        <div class="period-detail-row">
+                            <span class="period-label-tag">⏰ 체크 시간</span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <input type="time" id="homePeriodTime" class="period-time-input" aria-label="월경 체크 시간">
+                                <button type="button" class="period-uncheck-btn" id="homePeriodUncheckBtn">체크 해제</button>
+                            </div>
+                        </div>
+                        <div class="period-detail-row">
+                            <span class="period-label-tag">🩸 혈의 양</span>
+                            <div class="flow-btn-group" id="homeFlowGroup">
+                                <button type="button" class="flow-choice-btn" data-flow="low">💧 적음</button>
+                                <button type="button" class="flow-choice-btn" data-flow="medium">🩸 중간</button>
+                                <button type="button" class="flow-choice-btn" data-flow="high">🌺 많음</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Monthly Calendar (Shows 🌸 + Flow Emoji on Period Days) -->
+                    <div class="monthly-calendar-drawer" id="monthlyCalendarDrawer">
+                        <div class="cal-header">
+                            <div class="cal-nav-group">
+                                <button type="button" class="cal-mini-btn" id="calPrevMonthBtn" aria-label="이전 달">&lt;</button>
+                                <span class="cal-month-title" id="calMonthTitle"></span>
+                                <button type="button" class="cal-mini-btn" id="calNextMonthBtn" aria-label="다음 달">&gt;</button>
+                            </div>
+                            <button type="button" class="icon-action-btn" id="calCloseBtn">닫기</button>
+                        </div>
+                        <div class="cal-weekdays">
+                            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                        </div>
+                        <div class="cal-days-grid" id="calDaysGrid"></div>
+                        <div class="cal-legend">
+                            <span class="cal-legend-item">🌸 월경</span>
+                            <span class="cal-legend-item">💧 적음</span>
+                            <span class="cal-legend-item">🩸 중간</span>
+                            <span class="cal-legend-item">🌺 많음</span>
+                            <span class="cal-legend-item"><span class="cal-note-dot"></span> 메모</span>
+                        </div>
+                    </div>
+
+                    <div class="week-strip" id="weekStrip">
+                        <!-- 7-day quick pills injected by JS -->
+                    </div>
+                </div>
+
+                <div class="section-bar">
+                    <h2 class="section-label">
+                        <span class="dot-gold"></span>
+                        <span class="dot-silver"></span>
+                        <span class="dot-green"></span>
+                        루틴 카테고리 (18)
+                    </h2>
+                    <span class="legend-hint" id="selectedDateLabel">선택 날짜 기록</span>
+                </div>
+
+                <div class="category-grid" id="categoryGrid">
+                    <!-- 18 Buttons injected by JS -->
+                </div>
+
+                <!-- Selected Date's All Routine Notes -->
+                <div class="daily-summary-box">
+                    <div class="section-bar" style="margin-bottom: 8px;">
+                        <h3 class="section-label" id="dailySummaryTitle">선택한 날짜의 전체 루틴 기록</h3>
+                        <span id="dailySummaryCount" style="font-size: 0.76rem; font-weight: 700; color: var(--green-deep);">0건</span>
+                    </div>
+                    <div class="daily-summary-list" id="dailySummaryList">
+                        <!-- Selected date notes injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detail View: Write & Save Notes -->
+            <section id="detailView" class="view">
+                <div class="detail-header">
+                    <button type="button" class="back-btn" id="backBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        전체 목록
+                    </button>
+                    <div class="detail-title-group">
+                        <span id="detailIcon" style="color: var(--gold-deep); display: flex;"></span>
+                        <h2 class="detail-title" id="detailTitle">카테고리명</h2>
+                    </div>
+                </div>
+
+                <!-- Menstruation Check Box (Visible when inside 월경) -->
+                <div class="period-check-card" id="periodCheckCard">
+                    <div class="period-card-top">
+                        <div class="period-check-info">
+                            <span class="period-check-title" id="periodCheckTitle">🌸 월경 날짜 표시</span>
+                            <span class="period-check-desc">체크 시 달력에 🌸과 혈의 양 이모티콘이 표시됩니다</span>
+                        </div>
+                        <button type="button" class="period-toggle-btn" id="detailPeriodToggleBtn">🌸 체크하기</button>
+                    </div>
+                    <div class="period-card-controls" id="detailPeriodControls" style="display: none;">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span class="period-label-tag">⏰ 시간</span>
+                            <input type="time" id="detailPeriodTime" class="period-time-input" aria-label="월경 체크 시간">
+                        </div>
+                        <div class="flow-btn-group" id="detailFlowGroup">
+                            <button type="button" class="flow-choice-btn" data-flow="low">💧 적음</button>
+                            <button type="button" class="flow-choice-btn" data-flow="medium">🩸 중간</button>
+                            <button type="button" class="flow-choice-btn" data-flow="high">🌺 많음</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Note Editor -->
+                <div class="editor-card">
+                    <div class="editor-row">
+                        <input type="date" id="noteDate" class="input-date" aria-label="기록할 날짜 선택">
+                        <input type="text" id="noteTitle" class="input-title" placeholder="제목을 입력하세요 (예: 아침 복용 완료, 저녁 케어)">
+                    </div>
+                    <textarea id="noteContent" class="input-content" placeholder="선택한 날짜의 루틴 내용, 사용한 제품, 몸 상태 등을 자유롭게 적고 저장하세요..."></textarea>
+                    <div class="editor-actions">
+                        <button type="button" class="btn-cancel" id="cancelEditBtn" style="display: none;">수정 취소</button>
+                        <button type="button" class="btn-save" id="saveNoteBtn">저장하기</button>
+                    </div>
+                </div>
+
+                <!-- Filter Tabs: Selected Date vs All Dates -->
+                <div class="filter-tabs">
+                    <button type="button" class="filter-tab active" id="tabSelectedDate">선택 날짜만 보기</button>
+                    <button type="button" class="filter-tab" id="tabAllDates">전체 날짜 기록 보기</button>
+                </div>
+
+                <!-- Saved Notes List -->
+                <div class="notes-section-title">
+                    <span id="notesListHeading">저장된 루틴 기록</span>
+                    <span id="categoryNotesCount" style="color: var(--gold-deep);">0건</span>
+                </div>
+                <div class="notes-list" id="notesList">
+                    <!-- Notes injected by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">저장되었습니다.</div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-box">
+            <p class="modal-text">이 루틴 기록을 삭제하시겠습니까?</p>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn cancel" id="modalCancelBtn">취소</button>
+                <button type="button" class="modal-btn confirm" id="modalConfirmBtn">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           PWA Setup (Dynamic Web App Manifest & Offline Support for Play Store)
+           ===================================================================== */
+        function setupPWA() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fff5cc"/>
+                        <stop offset="50%" stop-color="#f3d066"/>
+                        <stop offset="100%" stop-color="#d4af37"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="110" fill="url(#g)"/>
+                <circle cx="256" cy="256" r="185" fill="#ffffff" fill-opacity="0.92"/>
+                <text x="256" y="285" font-family="Georgia, serif" font-size="145" font-weight="bold" fill="#9e7b14" text-anchor="middle">LR</text>
+            </svg>`;
+            const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+            const manifestObj = {
+                name: 'Luxe Routine - 골드 & 실버 데일리 루틴',
+                short_name: 'Luxe Routine',
+                description: '18가지 데일리 케어, 월경 주기 및 위시리스트를 기록하는 개인 루틴 다이어리',
+                start_url: './',
+                scope: './',
+                display: 'standalone',
+                orientation: 'portrait',
+                background_color: '#eef5f0',
+                theme_color: '#d4af37',
+                lang: 'ko-KR',
+                icons: [
+                    { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                    { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestURL = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.getElementById('pwaManifestLink');
+            if (manifestLink) {
+                manifestLink.setAttribute('href', manifestURL);
+            }
+
+            // Register Service Worker when hosted over HTTPS / localhost
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {
+                    // Fallback silently if standalone single-file mode without external sw.js
+                });
+            }
+        }
+
+        const CATEGORIES = [
+            {
+                id: 'daily_meds',
+                name: '하루 약',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>'
+            },
+            {
+                id: 'self_care',
+                name: '자기 관리',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+            },
+            {
+                id: 'body_massage',
+                name: '바디 마사지',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>'
+            },
+            {
+                id: 'scalp_massage',
+                name: '두피 마사지',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.4V20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.6c2.9-1.1 5-4 5-7.4a8 8 0 0 0-8-8Z"/><path d="M12 6v4"/><path d="M9 8l1.5 2"/><path d="M15 8l-1.5 2"/></svg>'
+            },
+            {
+                id: 'hair_brush',
+                name: '헤어 브러쉬',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4a4 4 0 0 0-5.66 0L6.69 9.66a4 4 0 0 0 0 5.65l1.41 1.42-4.24 4.24a1 1 0 0 0 1.41 1.41l4.24-4.24 1.42 1.41a4 4 0 0 0 5.65 0l5.66-5.65A4 4 0 0 0 18 4Z"/><path d="m11 6 7 7"/></svg>'
+            },
+            {
+                id: 'eye_massage',
+                name: '안구 마사지',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+            },
+            {
+                id: 'skin_care',
+                name: '스킨 케어',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>'
+            },
+            {
+                id: 'stretching',
+                name: '스트레칭',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="m5 9 7 2 7-2"/><path d="M12 11v6"/><path d="m9 22 3-5 3 5"/></svg>'
+            },
+            {
+                id: 'bath_spa',
+                name: '목욕&목욕탕',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="7" x2="7" y1="19" y2="21"/><line x1="17" x2="17" y1="19" y2="21"/></svg>'
+            },
+            {
+                id: 'skincare_products',
+                name: '스킨케어 제품 관리',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="8" width="10" height="13" rx="2"/><path d="M10 8V5h4v3"/><path d="M9 3h6"/><line x1="7" y1="13" x2="17" y2="13"/></svg>'
+            },
+            {
+                id: 'bath_scalp_hair',
+                name: '목욕 두피 헤어 관리',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3"/><path d="M8 6h8"/><path d="M7 9h10l1 11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L7 9Z"/><path d="M10 14h4"/></svg>'
+            },
+            {
+                id: 'nail_pedi',
+                name: '네일&페디',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2.5 0 4.5 2 4.5 4.5v5.5a4.5 4.5 0 0 1-9 0V6.5C7.5 4 9.5 2 12 2Z"/><path d="M7.5 10h9"/><path d="M9 16v5"/><path d="M15 16v5"/></svg>'
+            },
+            {
+                id: 'menstruation',
+                name: '월경',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+            },
+            {
+                id: 'cosmetics_wishlist',
+                name: '위시리스트 화장품',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
+            },
+            {
+                id: 'fashion',
+                name: '패션',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>'
+            },
+            {
+                id: 'bags',
+                name: '가방',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M12 12v2"/></svg>'
+            },
+            {
+                id: 'shoes',
+                name: '신발',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1.5a2.5 2.5 0 0 0-1.8-2.4l-4.2-1.2-2.5-3.9H8l-1.5 3.5-2.2.8A2 2 0 0 0 3 16Z"/><path d="M3 17h18"/></svg>'
+            },
+            {
+                id: 'accessories',
+                name: '악세사리',
+                icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>'
+            }
+        ];
+
+        const FLOW_LEVELS = {
+            low: { emoji: '💧', label: '적음' },
+            medium: { emoji: '🩸', label: '중간' },
+            high: { emoji: '🌺', label: '많음' }
+        };
+
+        const STORAGE_KEY = 'luxe_daily_routine_notes_v1';
+        const PERIOD_STORAGE_KEY = 'luxe_daily_routine_period_records_v2';
+        const LEGACY_PERIOD_KEY = 'luxe_daily_routine_period_dates_v1';
+
+        const WISHLIST_CATEGORY_IDS = ['cosmetics_wishlist', 'fashion', 'bags', 'shoes', 'accessories'];
+
+        let notesData = {};
+        let periodRecords = {};
+        let selectedDate = '';
+        let calViewYear = 2026;
+        let calViewMonth = 11;
+        let currentCategoryId = null;
+        let editingNoteId = null;
+        let pendingDeleteId = null;
+        let detailFilterMode = 'selected';
+
+        const homeView = document.getElementById('homeView');
+        const detailView = document.getElementById('detailView');
+        const categoryGrid = document.getElementById('categoryGrid');
+        const totalNotesCount = document.getElementById('totalNotesCount');
+        const todayDateDisplay = document.getElementById('todayDateDisplay');
+
+        const prevDayBtn = document.getElementById('prevDayBtn');
+        const nextDayBtn = document.getElementById('nextDayBtn');
+        const calendarToggleBtn = document.getElementById('calendarToggleBtn');
+        const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+        const selectedDateFlower = document.getElementById('selectedDateFlower');
+        const periodQuickBtn = document.getElementById('periodQuickBtn');
+        const goTodayBtn = document.getElementById('goTodayBtn');
+
+        const periodDetailBar = document.getElementById('periodDetailBar');
+        const homePeriodTime = document.getElementById('homePeriodTime');
+        const homePeriodUncheckBtn = document.getElementById('homePeriodUncheckBtn');
+        const homeFlowGroup = document.getElementById('homeFlowGroup');
+
+        const monthlyCalendarDrawer = document.getElementById('monthlyCalendarDrawer');
+        const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
+        const calNextMonthBtn = document.getElementById('calNextMonthBtn');
+        const calMonthTitle = document.getElementById('calMonthTitle');
+        const calCloseBtn = document.getElementById('calCloseBtn');
+        const calDaysGrid = document.getElementById('calDaysGrid');
+
+        const weekStrip = document.getElementById('weekStrip');
+        const selectedDateLabel = document.getElementById('selectedDateLabel');
+        const dailySummaryTitle = document.getElementById('dailySummaryTitle');
+        const dailySummaryCount = document.getElementById('dailySummaryCount');
+        const dailySummaryList = document.getElementById('dailySummaryList');
+
+        const backBtn = document.getElementById('backBtn');
+        const detailIcon = document.getElementById('detailIcon');
+        const detailTitle = document.getElementById('detailTitle');
+        const periodCheckCard = document.getElementById('periodCheckCard');
+        const periodCheckTitle = document.getElementById('periodCheckTitle');
+        const detailPeriodToggleBtn = document.getElementById('detailPeriodToggleBtn');
+        const detailPeriodControls = document.getElementById('detailPeriodControls');
+        const detailPeriodTime = document.getElementById('detailPeriodTime');
+        const detailFlowGroup = document.getElementById('detailFlowGroup');
+
+        const noteDate = document.getElementById('noteDate');
+        const noteTitle = document.getElementById('noteTitle');
+        const noteContent = document.getElementById('noteContent');
+        const saveNoteBtn = document.getElementById('saveNoteBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const tabSelectedDate = document.getElementById('tabSelectedDate');
+        const tabAllDates = document.getElementById('tabAllDates');
+        const notesListHeading = document.getElementById('notesListHeading');
+        const notesList = document.getElementById('notesList');
+        const categoryNotesCount = document.getElementById('categoryNotesCount');
+
+        const toast = document.getElementById('toast');
+        const confirmModal = document.getElementById('confirmModal');
+        const modalCancelBtn = document.getElementById('modalCancelBtn');
+        const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+
+        function init() {
+            setupPWA();
+            loadData();
+            selectedDate = getTodayISO();
+            syncCalendarMonthToSelected();
+            displayTodayDate();
+            renderHome();
+            setupEventListeners();
+        }
+
+        function getCurrentTimeHHMM() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            return `${h}:${m}`;
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                notesData = raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                notesData = {};
+            }
+
+            try {
+                const rawPeriod = localStorage.getItem(PERIOD_STORAGE_KEY);
+                if (rawPeriod) {
+                    periodRecords = JSON.parse(rawPeriod) || {};
+                } else {
+                    const legacyRaw = localStorage.getItem(LEGACY_PERIOD_KEY);
+                    if (legacyRaw) {
+                        const arr = JSON.parse(legacyRaw);
+                        if (Array.isArray(arr)) {
+                            arr.forEach(d => {
+                                periodRecords[d] = { time: '', flow: 'medium' };
+                            });
+                            savePeriodData();
+                        }
+                    }
+                }
+            } catch (e) {
+                periodRecords = {};
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(notesData));
+            } catch (e) {
+                showToast('저장 공간이 부족하여 저장하지 못했습니다.');
+            }
+        }
+
+        function savePeriodData() {
+            try {
+                localStorage.setItem(PERIOD_STORAGE_KEY, JSON.stringify(periodRecords));
+            } catch (e) {
+                showToast('월경 기록을 저장하지 못했습니다.');
+            }
+        }
+
+        function getPeriodRecord(isoStr) {
+            return periodRecords[isoStr] || null;
+        }
+
+        function isPeriodDate(isoStr) {
+            return Boolean(periodRecords[isoStr]);
+        }
+
+        function setOrTogglePeriodDate(isoStr, forceCheck = null) {
+            if (!isoStr) return;
+            const exists = isPeriodDate(isoStr);
+
+            if (forceCheck === false || (forceCheck === null && exists)) {
+                delete periodRecords[isoStr];
+                showToast(`${formatKoreanDate(isoStr)} 월경 체크가 해제되었습니다.`);
+            } else if (!exists) {
+                const nowTime = getCurrentTimeHHMM();
+                periodRecords[isoStr] = {
+                    time: nowTime,
+                    flow: 'medium'
+                };
+                showToast(`${formatKoreanDate(isoStr)} (${nowTime}) 월경 체크 🌸`);
+            }
+
+            savePeriodData();
+            renderHome();
+            if (currentCategoryId === 'menstruation') {
+                updateDetailPeriodUI();
+            }
+        }
+
+        function updatePeriodTime(isoStr, newTime) {
+            if (!periodRecords[isoStr]) {
+                periodRecords[isoStr] = { time: newTime, flow: 'medium' };
+            } else {
+                periodRecords[isoStr].time = newTime;
+            }
+            savePeriodData();
+            renderHome();
+            if (currentCategoryId === 'menstruation') {
+                updateDetailPeriodUI();
+            }
+            showToast(`체크 시간 ${newTime} 저장`);
+        }
+
+        function updatePeriodFlow(isoStr, newFlow) {
+            if (!FLOW_LEVELS[newFlow]) return;
+            if (!periodRecords[isoStr]) {
+                periodRecords[isoStr] = { time: getCurrentTimeHHMM(), flow: newFlow };
+            } else {
+                periodRecords[isoStr].flow = newFlow;
+            }
+            savePeriodData();
+            renderHome();
+            if (currentCategoryId === 'menstruation') {
+                updateDetailPeriodUI();
+            }
+            const info = FLOW_LEVELS[newFlow];
+            showToast(`혈의 양: ${info.emoji} ${info.label} 저장`);
+        }
+
+        function getTodayISO() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function shiftDate(isoStr, offsetDays) {
+            const parts = isoStr.split('-').map(Number);
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatKoreanDate(isoStr) {
+            const parts = isoStr.split('-').map(Number);
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            return d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
+        }
+
+        function displayTodayDate() {
+            const now = new Date();
+            const options = { month: 'long', day: 'numeric', weekday: 'short' };
+            todayDateDisplay.textContent = '오늘 ' + now.toLocaleDateString('ko-KR', options);
+        }
+
+        function syncCalendarMonthToSelected() {
+            const parts = selectedDate.split('-').map(Number);
+            calViewYear = parts[0];
+            calViewMonth = parts[1] - 1;
+        }
+
+        function getDatesWithNotesSet() {
+            const set = new Set();
+            Object.values(notesData).forEach(list => {
+                (list || []).forEach(n => {
+                    if (n.date) set.add(n.date);
+                });
+            });
+            return set;
+        }
+
+        function renderMonthlyCalendar() {
+            const datesWithNotes = getDatesWithNotesSet();
+            calMonthTitle.textContent = `${calViewYear}년 ${calViewMonth + 1}월`;
+            calDaysGrid.innerHTML = '';
+
+            const firstDayOfWeek = new Date(calViewYear, calViewMonth, 1).getDay();
+            const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'cal-cell empty';
+                calDaysGrid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const mStr = String(calViewMonth + 1).padStart(2, '0');
+                const dStr = String(day).padStart(2, '0');
+                const iso = `${calViewYear}-${mStr}-${dStr}`;
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                const periodRec = getPeriodRecord(iso);
+                const hasNote = datesWithNotes.has(iso);
+                const flowEmoji = periodRec && FLOW_LEVELS[periodRec.flow] ? FLOW_LEVELS[periodRec.flow].emoji : '';
+
+                cell.className = 'cal-cell'
+                    + (periodRec ? ' is-period' : '')
+                    + (iso === selectedDate ? ' is-selected' : '');
+
+                cell.innerHTML = `
+                    <span class="cal-num">${day}</span>
+                    <div class="cal-markers">
+                        ${periodRec ? `<span class="cal-flower">🌸</span><span class="cal-flow-emoji">${flowEmoji}</span>` : ''}
+                        ${hasNote ? '<span class="cal-note-dot"></span>' : ''}
+                    </div>
+                `;
+
+                cell.addEventListener('click', () => {
+                    setSelectedDate(iso);
+                });
+
+                calDaysGrid.appendChild(cell);
+            }
+        }
+
+        function renderWeekStrip() {
+            weekStrip.innerHTML = '';
+            const datesWithNotes = getDatesWithNotesSet();
+            const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+
+            for (let i = -3; i <= 3; i++) {
+                const dIso = shiftDate(selectedDate, i);
+                const parts = dIso.split('-').map(Number);
+                const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+                const dow = dayNames[dateObj.getDay()];
+                const dom = parts[2];
+                const periodRec = getPeriodRecord(dIso);
+                const flowEmoji = periodRec && FLOW_LEVELS[periodRec.flow] ? FLOW_LEVELS[periodRec.flow].emoji : '';
+
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = 'day-pill'
+                    + (periodRec ? ' is-period' : '')
+                    + (dIso === selectedDate ? ' active' : '');
+
+                pill.innerHTML = `
+                    <span class="dow">${dow}</span>
+                    <span class="dom">${dom}</span>
+                    <div class="pill-indicators">
+                        ${periodRec ? `<span style="font-size:0.66rem; line-height:1;">🌸${flowEmoji}</span>` : ''}
+                        ${datesWithNotes.has(dIso) ? '<span class="has-dot"></span>' : ''}
+                    </div>
+                `;
+                pill.addEventListener('click', () => {
+                    setSelectedDate(dIso);
+                });
+                weekStrip.appendChild(pill);
+            }
+        }
+
+        function setSelectedDate(newIso) {
+            if (!newIso) return;
+            selectedDate = newIso;
+            syncCalendarMonthToSelected();
+            renderHome();
+        }
+
+        function syncFlowButtonsUI(containerEl, activeFlow) {
+            const buttons = containerEl.querySelectorAll('.flow-choice-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.flow === activeFlow) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function renderHome() {
+            const periodRec = getPeriodRecord(selectedDate);
+            const flowInfo = periodRec && FLOW_LEVELS[periodRec.flow] ? FLOW_LEVELS[periodRec.flow] : null;
+
+            selectedDateDisplay.textContent = selectedDate;
+            selectedDateFlower.textContent = periodRec ? `🌸${flowInfo ? flowInfo.emoji : ''}` : '';
+
+            if (periodRec) {
+                periodQuickBtn.classList.add('checked');
+                periodQuickBtn.textContent = `🌸 체크됨${periodRec.time ? ' (' + periodRec.time + ')' : ''}`;
+                periodDetailBar.classList.add('visible');
+                homePeriodTime.value = periodRec.time || '';
+                syncFlowButtonsUI(homeFlowGroup, periodRec.flow || 'medium');
+            } else {
+                periodQuickBtn.classList.remove('checked');
+                periodQuickBtn.textContent = '🌸 월경 체크';
+                periodDetailBar.classList.remove('visible');
+            }
+
+            renderMonthlyCalendar();
+            renderWeekStrip();
+
+            categoryGrid.innerHTML = '';
+            let totalAllCount = 0;
+            let selectedDateNotes = [];
+
+            const formattedSelDate = formatKoreanDate(selectedDate);
+            selectedDateLabel.textContent = `${formattedSelDate} 기록`;
+            dailySummaryTitle.textContent = `${formattedSelDate} 전체 기록${periodRec ? ' 🌸' : ''}`;
+
+            CATEGORIES.forEach(cat => {
+                const catNotes = notesData[cat.id] || [];
+                totalAllCount += catNotes.length;
+
+                const dayNotes = catNotes.filter(n => n.date === selectedDate);
+                dayNotes.forEach(n => {
+                    selectedDateNotes.push({
+                        ...n,
+                        catId: cat.id,
+                        catName: cat.name
+                    });
+                });
+
+                const isPeriodCatActive = (cat.id === 'menstruation' && Boolean(periodRec));
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'cat-btn'
+                    + (dayNotes.length > 0 ? ' has-today-record' : '')
+                    + (isPeriodCatActive ? ' is-period-active' : '');
+
+                let leftBadgeHTML = '';
+                if (isPeriodCatActive) {
+                    leftBadgeHTML = `<span class="flower-pill">🌸${flowInfo ? flowInfo.emoji : ''}</span>`;
+                } else if (dayNotes.length > 0) {
+                    leftBadgeHTML = `<span class="today-check-pill">기록 ${dayNotes.length}</span>`;
+                }
+
+                btn.innerHTML = `
+                    ${leftBadgeHTML}
+                    ${catNotes.length > 0 ? `<span class="note-badge">${catNotes.length}</span>` : ''}
+                    <div class="cat-icon">${cat.icon}</div>
+                    <span class="cat-name">${cat.name}</span>
+                `;
+                btn.addEventListener('click', () => openCategory(cat.id));
+                categoryGrid.appendChild(btn);
+            });
+
+            totalNotesCount.textContent = `전체 ${totalAllCount}개`;
+
+            const totalSummaryItems = selectedDateNotes.length + (periodRec ? 1 : 0);
+            dailySummaryCount.textContent = `${totalSummaryItems}건`;
+
+            dailySummaryList.innerHTML = '';
+
+            if (periodRec) {
+                const pCard = document.createElement('div');
+                pCard.className = 'daily-summary-item period-summary-card';
+                const timeStr = periodRec.time ? `체크 시간: ${periodRec.time}` : '시간 미입력';
+                const flowStr = flowInfo ? `${flowInfo.emoji} 혈의 양: ${flowInfo.label}` : '';
+                pCard.innerHTML = `
+                    <div class="summary-left">
+                        <div class="summary-top-row">
+                            <span class="summary-cat-tag rose">🌸 월경 체크</span>
+                            <span class="summary-note-title">${flowStr}</span>
+                        </div>
+                        <div class="summary-note-body">${timeStr}</div>
+                    </div>
+                `;
+                pCard.addEventListener('click', () => openCategory('menstruation'));
+                dailySummaryList.appendChild(pCard);
+            }
+
+            if (totalSummaryItems === 0) {
+                dailySummaryList.innerHTML = `
+                    <div class="empty-daily-hint">
+                        ${formattedSelDate}에 작성된 루틴 기록이 없습니다.<br>
+                        위 카테고리를 눌러 해당 날짜의 루틴을 기록해 보세요.
+                    </div>
+                `;
+            } else {
+                selectedDateNotes.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'daily-summary-item';
+                    row.innerHTML = `
+                        <div class="summary-left">
+                            <div class="summary-top-row">
+                                <span class="summary-cat-tag">${item.catName}</span>
+                                <span class="summary-note-title">${item.title}</span>
+                            </div>
+                            <div class="summary-note-body">${item.content}</div>
+                        </div>
+                    `;
+                    row.addEventListener('click', () => openCategory(item.catId));
+                    dailySummaryList.appendChild(row);
+                });
+            }
+        }
+
+        function updateDetailPeriodUI() {
+            if (currentCategoryId === 'menstruation') {
+                periodCheckCard.classList.add('visible');
+                const periodRec = getPeriodRecord(selectedDate);
+                periodCheckTitle.textContent = `${formatKoreanDate(selectedDate)} 월경 체크`;
+
+                if (periodRec) {
+                    detailPeriodToggleBtn.classList.add('active');
+                    detailPeriodToggleBtn.textContent = '🌸 체크됨 (해제)';
+                    detailPeriodControls.style.display = 'flex';
+                    detailPeriodTime.value = periodRec.time || '';
+                    syncFlowButtonsUI(detailFlowGroup, periodRec.flow || 'medium');
+                } else {
+                    detailPeriodToggleBtn.classList.remove('active');
+                    detailPeriodToggleBtn.textContent = '🌸 월경 체크하기';
+                    detailPeriodControls.style.display = 'none';
+                }
+            } else {
+                periodCheckCard.classList.remove('visible');
+            }
+        }
+
+        function openCategory(catId) {
+            currentCategoryId = catId;
+            const category = CATEGORIES.find(c => c.id === catId);
+            if (!category) return;
+
+            detailIcon.innerHTML = category.icon;
+            detailTitle.textContent = category.name;
+            detailFilterMode = WISHLIST_CATEGORY_IDS.includes(catId) ? 'all' : 'selected';
+            updateFilterTabsUI();
+            resetEditor();
+            updateDetailPeriodUI();
+            renderNotesList();
+
+            homeView.classList.remove('active');
+            detailView.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeCategory() {
+            currentCategoryId = null;
+            resetEditor();
+            renderHome();
+            detailView.classList.remove('active');
+            homeView.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetEditor() {
+            editingNoteId = null;
+            noteDate.value = selectedDate || getTodayISO();
+            noteTitle.value = '';
+            noteContent.value = '';
+            if (currentCategoryId === 'cosmetics_wishlist') {
+                noteTitle.placeholder = '화장품 이름 / 브랜드 (예: 수분 크림, 립 틴트)';
+                noteContent.placeholder = '위시리스트 화장품의 컬러, 용량, 가격, 구매처, 메모 등을 자유롭게 적어 저장하세요...';
+            } else if (['fashion', 'bags', 'shoes', 'accessories'].includes(currentCategoryId)) {
+                noteTitle.placeholder = '아이템명 / 브랜드 (예: 코디 메모, 위시 아이템)';
+                noteContent.placeholder = '스타일, 사이즈, 컬러, 구매처, 착용 후기 등을 자유롭게 적어 저장하세요...';
+            } else {
+                noteTitle.placeholder = '제목을 입력하세요 (예: 아침 복용 완료, 저녁 케어)';
+                noteContent.placeholder = '선택한 날짜의 루틴 내용, 사용한 제품, 몸 상태 등을 자유롭게 적고 저장하세요...';
+            }
+            saveNoteBtn.textContent = '저장하기';
+            cancelEditBtn.style.display = 'none';
+        }
+
+        function updateFilterTabsUI() {
+            const category = CATEGORIES.find(c => c.id === currentCategoryId);
+            const catLabel = category ? category.name : '';
+
+            if (detailFilterMode === 'selected') {
+                tabSelectedDate.classList.add('active');
+                tabAllDates.classList.remove('active');
+                tabSelectedDate.textContent = `${formatKoreanDate(selectedDate)}만 보기`;
+                notesListHeading.textContent = `${formatKoreanDate(selectedDate)} 기록`;
+            } else {
+                tabAllDates.classList.add('active');
+                tabSelectedDate.classList.remove('active');
+                tabSelectedDate.textContent = `${formatKoreanDate(selectedDate)}만 보기`;
+                notesListHeading.textContent = WISHLIST_CATEGORY_IDS.includes(currentCategoryId)
+                    ? `${catLabel} 전체 기록`
+                    : '전체 날짜 누적 기록';
+            }
+        }
+
+        function handleSaveNote() {
+            if (!currentCategoryId) return;
+
+            const content = noteContent.value.trim();
+            const category = CATEGORIES.find(c => c.id === currentCategoryId);
+            const defaultTitle = WISHLIST_CATEGORY_IDS.includes(currentCategoryId) && category
+                ? `${category.name} 메모`
+                : '루틴 기록';
+            const title = noteTitle.value.trim() || defaultTitle;
+            const date = noteDate.value || selectedDate || getTodayISO();
+
+            if (!content) {
+                showToast('내용을 입력해 주세요.');
+                noteContent.focus();
+                return;
+            }
+
+            if (!notesData[currentCategoryId]) {
+                notesData[currentCategoryId] = [];
+            }
+
+            if (editingNoteId) {
+                const idx = notesData[currentCategoryId].findIndex(n => n.id === editingNoteId);
+                if (idx !== -1) {
+                    notesData[currentCategoryId][idx] = {
+                        ...notesData[currentCategoryId][idx],
+                        date,
+                        title,
+                        content,
+                        updatedAt: new Date().toISOString()
+                    };
+                }
+                showToast('기록이 수정되었습니다.');
+            } else {
+                const newNote = {
+                    id: 'note_' + Date.now(),
+                    date,
+                    title,
+                    content,
+                    createdAt: new Date().toISOString()
+                };
+                notesData[currentCategoryId].unshift(newNote);
+                showToast(`${date} 기록이 저장되었습니다.`);
+            }
+
+            selectedDate = date;
+            syncCalendarMonthToSelected();
+
+            notesData[currentCategoryId].sort((a, b) => b.date.localeCompare(a.date));
+
+            saveData();
+            resetEditor();
+            updateFilterTabsUI();
+            updateDetailPeriodUI();
+            renderNotesList();
+        }
+
+        function startEditNote(noteId) {
+            const list = notesData[currentCategoryId] || [];
+            const note = list.find(n => n.id === noteId);
+            if (!note) return;
+
+            editingNoteId = note.id;
+            noteDate.value = note.date;
+            noteTitle.value = note.title;
+            noteContent.value = note.content;
+            saveNoteBtn.textContent = '수정 완료';
+            cancelEditBtn.style.display = 'inline-block';
+
+            noteContent.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function requestDeleteNote(noteId) {
+            pendingDeleteId = noteId;
+            confirmModal.classList.add('active');
+        }
+
+        function confirmDeleteNote() {
+            if (!currentCategoryId || !pendingDeleteId) return;
+
+            notesData[currentCategoryId] = (notesData[currentCategoryId] || []).filter(n => n.id !== pendingDeleteId);
+            if (editingNoteId === pendingDeleteId) {
+                resetEditor();
+            }
+
+            saveData();
+            renderNotesList();
+            closeModal();
+            showToast('기록이 삭제되었습니다.');
+        }
+
+        function closeModal() {
+            pendingDeleteId = null;
+            confirmModal.classList.remove('active');
+        }
+
+        function renderNotesList() {
+            const allCatNotes = notesData[currentCategoryId] || [];
+            const filteredList = detailFilterMode === 'selected'
+                ? allCatNotes.filter(n => n.date === selectedDate)
+                : allCatNotes;
+
+            categoryNotesCount.textContent = `${filteredList.length}건`;
+            notesList.innerHTML = '';
+
+            if (filteredList.length === 0) {
+                notesList.innerHTML = `
+                    <div class="empty-state">
+                        ${detailFilterMode === 'selected'
+                            ? `${formatKoreanDate(selectedDate)}에 저장된 기록이 없습니다.<br>위 입력창에서 작성해 저장하거나 '전체 날짜 기록 보기'를 눌러보세요.`
+                            : '아직 작성된 기록이 없습니다.<br>위 입력창에서 내용을 기록하고 저장해 보세요.'}
+                    </div>
+                `;
+                return;
+            }
+
+            filteredList.forEach(note => {
+                const item = document.createElement('div');
+                item.className = 'note-item';
+
+                const header = document.createElement('div');
+                header.className = 'note-item-header';
+
+                const meta = document.createElement('div');
+                meta.className = 'note-item-meta';
+
+                const titleEl = document.createElement('span');
+                titleEl.className = 'note-item-title';
+                titleEl.textContent = note.title;
+
+                const periodRec = getPeriodRecord(note.date);
+                const flowEmoji = periodRec && FLOW_LEVELS[periodRec.flow] ? FLOW_LEVELS[periodRec.flow].emoji : '';
+                const dateEl = document.createElement('span');
+                dateEl.className = 'note-item-date';
+                dateEl.textContent = note.date + (periodRec ? ` 🌸${flowEmoji}` : '');
+
+                meta.appendChild(titleEl);
+                meta.appendChild(dateEl);
+
+                const btns = document.createElement('div');
+                btns.className = 'note-item-btns';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'icon-action-btn';
+                editBtn.textContent = '수정';
+                editBtn.addEventListener('click', () => startEditNote(note.id));
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'icon-action-btn delete';
+                delBtn.textContent = '삭제';
+                delBtn.addEventListener('click', () => requestDeleteNote(note.id));
+
+                btns.appendChild(editBtn);
+                btns.appendChild(delBtn);
+
+                header.appendChild(meta);
+                header.appendChild(btns);
+
+                const body = document.createElement('div');
+                body.className = 'note-item-body';
+                body.textContent = note.content;
+
+                item.appendChild(header);
+                item.appendChild(body);
+                notesList.appendChild(item);
+            });
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        function setupEventListeners() {
+            prevDayBtn.addEventListener('click', () => setSelectedDate(shiftDate(selectedDate, -1)));
+            nextDayBtn.addEventListener('click', () => setSelectedDate(shiftDate(selectedDate, 1)));
+
+            calendarToggleBtn.addEventListener('click', () => {
+                monthlyCalendarDrawer.classList.toggle('open');
+                renderMonthlyCalendar();
+            });
+
+            calCloseBtn.addEventListener('click', () => {
+                monthlyCalendarDrawer.classList.remove('open');
+            });
+
+            calPrevMonthBtn.addEventListener('click', () => {
+                calViewMonth--;
+                if (calViewMonth < 0) {
+                    calViewMonth = 11;
+                    calViewYear--;
+                }
+                renderMonthlyCalendar();
+            });
+
+            calNextMonthBtn.addEventListener('click', () => {
+                calViewMonth++;
+                if (calViewMonth > 11) {
+                    calViewMonth = 0;
+                    calViewYear++;
+                }
+                renderMonthlyCalendar();
+            });
+
+            periodQuickBtn.addEventListener('click', () => {
+                if (!isPeriodDate(selectedDate)) {
+                    setOrTogglePeriodDate(selectedDate, true);
+                } else {
+                    periodDetailBar.classList.toggle('visible');
+                }
+            });
+
+            homePeriodUncheckBtn.addEventListener('click', () => {
+                setOrTogglePeriodDate(selectedDate, false);
+            });
+
+            homePeriodTime.addEventListener('change', (e) => {
+                if (e.target.value) updatePeriodTime(selectedDate, e.target.value);
+            });
+
+            homeFlowGroup.addEventListener('click', (e) => {
+                const btn = e.target.closest('.flow-choice-btn');
+                if (btn && btn.dataset.flow) {
+                    updatePeriodFlow(selectedDate, btn.dataset.flow);
+                }
+            });
+
+            detailPeriodToggleBtn.addEventListener('click', () => {
+                setOrTogglePeriodDate(selectedDate, null);
+            });
+
+            detailPeriodTime.addEventListener('change', (e) => {
+                if (e.target.value) updatePeriodTime(selectedDate, e.target.value);
+            });
+
+            detailFlowGroup.addEventListener('click', (e) => {
+                const btn = e.target.closest('.flow-choice-btn');
+                if (btn && btn.dataset.flow) {
+                    updatePeriodFlow(selectedDate, btn.dataset.flow);
+                }
+            });
+
+            goTodayBtn.addEventListener('click', () => setSelectedDate(getTodayISO()));
+
+            backBtn.addEventListener('click', closeCategory);
+            saveNoteBtn.addEventListener('click', handleSaveNote);
+            cancelEditBtn.addEventListener('click', resetEditor);
+
+            tabSelectedDate.addEventListener('click', () => {
+                detailFilterMode = 'selected';
+                updateFilterTabsUI();
+                renderNotesList();
+            });
+            tabAllDates.addEventListener('click', () => {
+                detailFilterMode = 'all';
+                updateFilterTabsUI();
+                renderNotesList();
+            });
+
+            noteDate.addEventListener('change', (e) => {
+                if (e.target.value) {
+                    selectedDate = e.target.value;
+                    syncCalendarMonthToSelected();
+                    updateFilterTabsUI();
+                    updateDetailPeriodUI();
+                    renderNotesList();
+                }
+            });
+
+            modalCancelBtn.addEventListener('click', closeModal);
+            modalConfirmBtn.addEventListener('click', confirmDeleteNote);
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target === confirmModal) closeModal();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
